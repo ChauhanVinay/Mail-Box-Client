@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 // 1. Importing required layout and UI components from React Bootstrap
 import { Container, Card, Form, Button, Alert, Navbar, Nav } from 'react-bootstrap';
 
-// 2. Importing Firebase authentication functions and your config
+// 2. Importing Firebase authentication functions and  config
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { auth } from './firebase'; 
 
