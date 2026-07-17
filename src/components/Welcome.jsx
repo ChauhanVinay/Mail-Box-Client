@@ -1,5 +1,6 @@
 import React from 'react';
 import { Container } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 
 export default function Welcome() {
   return (
@@ -8,7 +9,9 @@ export default function Welcome() {
       <h2 style={{ borderBottom: '1px solid #dee2e6', paddingBottom: '10px' }}>
         Welcome to Expense Tracker!!!
       </h2>
-      <p className="text-muted">Logged in as: </p>
+      <Link to="/compose">
+        <button>Compose New Mail</button>
+      </Link>
     </Container>
   );
 }
