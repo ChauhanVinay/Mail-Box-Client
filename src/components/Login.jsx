@@ -12,13 +12,15 @@ export default function Login({ onLoginSuccess }) {
         e.preventDefault();
         try {
             //Clear any of the Previous Error
-            setError('');
+            setError('');  
 
             //Firebase Login
     const userCredential = await signInWithEmailAndPassword(auth, email, password);
       //Store the token
       const token = await userCredential.user.getIdToken();
       localStorage.setItem('token', token);
+
+      localStorage.setItem('email', email);
 
       // Redirect to the "Welcome" Screen
       window.location.href = "/welcome";

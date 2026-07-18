@@ -47,7 +47,7 @@ export default function Signup() {
       setEmail('');
       setPassword('');
       setConfirmPassword('');
-      
+        
     } catch (err) {
       //  If Firebase throws an error (e.g., email already in use), display it
       setError('Failed to create an account: ' + err.message);

@@ -11,7 +11,7 @@ export default function Welcome() {
       </h2>
       <Link to="/compose">
         <button>Compose New Mail</button>
-      </Link>
+      </Link>  
     </Container>
   );
 }
