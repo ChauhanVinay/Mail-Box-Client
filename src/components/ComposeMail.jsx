@@ -20,7 +20,8 @@ export default function ComposeMail() {
             to, 
             subject, 
             content, 
-            sender: loggedInEmail // Now correctly captures the email
+            sender: loggedInEmail,
+            read: false
         };
 
         try {  

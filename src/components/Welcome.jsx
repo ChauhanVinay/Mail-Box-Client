@@ -12,6 +12,9 @@ export default function Welcome() {
       <Link to="/compose">
         <button>Compose New Mail</button>
       </Link>  
+      <Link to="/inbox">
+        <button className="ms-2">View Inbox</button>
+      </Link>
     </Container>
   );
 }
