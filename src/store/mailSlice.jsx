@@ -10,6 +10,10 @@ const mailSlice = createSlice({
         markRead: (state, action) => {
     const mail = state.inbox.find(m => m.id === action.payload);
       if(mail) mail.read = true;
+        },
+
+        deleteMail: (state, action) => {
+            state.inbox = state.inbox.filter(mail => mail.id !== action.payload);
         }
     }
 

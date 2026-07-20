@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Badge, Container, ListGroup } from "react-bootstrap";
+import { Badge, Button, Container, ListGroup } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
 import { setInbox, markRead } from "../store/mailSlice";
 import { useNavigate } from "react-router-dom";
@@ -10,7 +10,7 @@ export default function Inbox() {
     const navigate = useNavigate();
 
     // Calculate unread count safely
-    const unreadCount = mails.filter(mail => !mail.read).length;
+    const unreadCount = mails.filter(mail => mail.read === false).length;
 
     useEffect(() => {
         const fetchMails = async () => {
@@ -18,6 +18,7 @@ export default function Inbox() {
             if (!rawEmail) return;
 
             const userEmail = rawEmail.replace(/[@.]/g, "");
+ console.log("Fetching from path:", `https://react-form-24af0-default-rtdb.firebaseio.com/mails/${userEmail}/inbox.json`);         
             try {
                 const res = await fetch(`https://react-form-24af0-default-rtdb.firebaseio.com/mails/${userEmail}/inbox.json`);
                 const data = await res.json();
@@ -66,15 +67,45 @@ export default function Inbox() {
         }
     };
 
+    const deleteHandler = async (e, id) => {
+        e.stopPropagation();
+
+        const userEmail = localStorage.getItem('email').replace(/[@.]/g, "");
+
+        try {
+            const response = await fetch(`https://react-form-24af0-default-rtdb.firebaseio.com/mails/${userEmail}/inbox/${id}.json`, {
+                method: 'DELETE'
+            });
+
+            if (response.ok) {
+                dispatch(deleteMail(id));
+            }
+        } catch (error) {
+            console.error("Failed to delete mail:", error);
+        }
+    };
+
     return (
         <Container className="mt-4">
             <h3>Inbox <Badge bg="secondary">{unreadCount} Unread</Badge></h3>
             <ListGroup>
                 {mails.length > 0 ? (
                     mails.map(mail => (
-                        <ListGroup.Item key={mail.id} onClick={() => handleRead(mail)} style={{ cursor: 'pointer' }}>
-                            {!mail.read && <span style={{ color: 'blue', marginRight: '10px' }}>●</span>}
-                            <strong>{mail.sender || "Unknown"}</strong> - {mail.subject || "(No Subject)"}
+                        <ListGroup.Item 
+                        key={mail.id} 
+                        onClick={() => handleRead(mail)}
+                         style={{ cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                         <div>
+                      {!mail.read && <span style={{ color: 'blue', marginRight: '10px' }}>●</span>}
+                      <strong>{mail.sender || "Unknown"}</strong> - {mail.subject || "(No Subject)"}
+                      </div>
+                            <Button 
+                            variant="danger"
+                             size="sm"
+                            onClick={(e) => deleteHandler(e, mail.id)}
+                            >
+                            Delete
+                            </Button>
                         </ListGroup.Item>
                     ))
                 ) : (
