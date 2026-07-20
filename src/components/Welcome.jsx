@@ -15,6 +15,9 @@ export default function Welcome() {
       <Link to="/inbox">
         <button className="ms-2">View Inbox</button>
       </Link>
+      <Link to="/sent">
+        <button className="ms-2">View SentBox</button>
+      </Link>
     </Container>
   );
 }

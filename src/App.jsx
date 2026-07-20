@@ -7,6 +7,7 @@ import  Welcome from './components/Welcome';
 import ComposeMail from './components/ComposeMail';
 import Inbox from './components/Inbox';
 import ReadMail from './components/ReadMail';
+import SentBox from './components/SentBox';
 
 function App() {
 
@@ -20,6 +21,7 @@ function App() {
       <Route path="/compose" element={<ComposeMail/>} />
       <Route path="/inbox" element={<Inbox/>} />
       <Route path="/mail/:id" element={<ReadMail />} />
+      <Route path="sent" element={<SentBox/>} />
 
          {/* Redirect default path to Login */}
    <Route path="/" element={<Login />} />
