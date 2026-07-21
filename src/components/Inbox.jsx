@@ -1,51 +1,20 @@
-import { useEffect } from "react";
+
 import { Badge, Button, Container, ListGroup } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
 import { setInbox, markRead } from "../store/mailSlice";
 import { useNavigate } from "react-router-dom";
+import useFetchMails from "../hooks/useFetchMails";
 
 export default function Inbox() {
     const dispatch = useDispatch();
     const mails = useSelector(state => state.mail.inbox);
     const navigate = useNavigate();
 
+
+    useFetchMails('inbox');
+
     // Calculate unread count safely
     const unreadCount = mails.filter(mail => mail.read === false).length;
-
-    useEffect(() => {
-        const fetchMails = async () => {
-            const rawEmail = localStorage.getItem('email');
-            if (!rawEmail) return;
-
-            const userEmail = rawEmail.replace(/[@.]/g, "");
- console.log("Fetching from path:", `https://react-form-24af0-default-rtdb.firebaseio.com/mails/${userEmail}/inbox.json`);         
-            try {
-                const res = await fetch(`https://react-form-24af0-default-rtdb.firebaseio.com/mails/${userEmail}/inbox.json`);
-                const data = await res.json();
-                    console.log("Raw inbox data:", data); 
-
-                if (data) {
-                    // Extract data and ensure we capture the Firebase key as 'id'
-                    const loaded = Object.entries(data).map(([key, value]) => ({
-                        id: key,
-                        ...value
-                    }));
-                    dispatch(setInbox(loaded));
-                } else {
-                    dispatch(setInbox([]));
-                }
-            } catch (error) {
-                console.error("Error fetching mails:", error);
-            }
-        };
-        fetchMails();
-      //Set up interval to fetch every 2 seconds
- const interval = setInterval(fetchMails, 2000);
-
- //Cleanup interval on component unmount
-  return () => clearInterval(interval);
-
-    }, [dispatch]);
 
     const handleRead = async (mail) => {
         if (!mail || !mail.id) return;
