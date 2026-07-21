@@ -1,42 +1,18 @@
-import { useEffect } from "react";
+
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { Container, ListGroup, Button } from "react-bootstrap";
 import { setSent, deleteSentMail } from "../store/mailSlice";
+import useFetchMails from "../hooks/useFetchMails";
 
 export default function SentBox() {
     const dispatch = useDispatch();
     const sentMails = useSelector(state => state.mail.sent);
     const navigate = useNavigate();
 
-    useEffect(() => {
-        const fetchSentMails = async () => {
-            const rawEmail = localStorage.getItem('email');
-            if(!rawEmail) return;
 
-            const userEmail = rawEmail.replace(/[@.]/g, "");
-
-            try {
-
-                const res = await fetch(`https://react-form-24af0-default-rtdb.firebaseio.com/mails/${userEmail}/sentbox.json`);
-
-                const data = await res.json();
-
-                if(data) {
-            const loaded = Object.entries(data).map(([key, value]) => ({
-                id: key,
-                ...value
-            }));
-              dispatch(setSent(loaded));
-                } else {
-                    dispatch(setSent([]));
-                }
-            } catch (error) {
-                console.error("Error fetching sent mails:", error);
-            }
-        };
-        fetchSentMails();
-    }, [dispatch]);
+    //reusing the custom hooks for the SentBox
+    useFetchMails('sentbox');
 
     const handleRead = (mail) => {
         navigate(`/mail/${mail.id}`, { state: { mail }});
