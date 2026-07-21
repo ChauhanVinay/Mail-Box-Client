@@ -39,6 +39,12 @@ export default function Inbox() {
             }
         };
         fetchMails();
+      //Set up interval to fetch every 2 seconds
+ const interval = setInterval(fetchMails, 2000);
+
+ //Cleanup interval on component unmount
+  return () => clearInterval(interval);
+
     }, [dispatch]);
 
     const handleRead = async (mail) => {
