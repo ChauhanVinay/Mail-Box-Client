@@ -1,7 +1,7 @@
 
 import { Badge, Button, Container, ListGroup } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
-import { setInbox, markRead } from "../store/mailSlice";
+import { setInbox, markRead, deleteMail } from "../store/mailSlice";
 import { useNavigate } from "react-router-dom";
 import useFetchMails from "../hooks/useFetchMails";
 

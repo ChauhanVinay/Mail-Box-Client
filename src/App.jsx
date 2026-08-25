@@ -21,7 +21,7 @@ function App() {
       <Route path="/compose" element={<ComposeMail/>} />
       <Route path="/inbox" element={<Inbox/>} />
       <Route path="/mail/:id" element={<ReadMail />} />
-      <Route path="sent" element={<SentBox/>} />
+      <Route path="/sent" element={<SentBox/>} />
 
          {/* Redirect default path to Login */}
    <Route path="/" element={<Login />} />

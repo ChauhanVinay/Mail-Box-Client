@@ -23,7 +23,7 @@ export default function SentBox() {
  const userEmail = localStorage.getItem("email").replace(/[@.]/g, "");
 
       try {
-        const response = await fetch(`https://react-form-24af0-default-rtdb.firebaseio.com/mails/${userEmail}/sent/${id}.json`, {
+        const response = await fetch(`https://react-form-24af0-default-rtdb.firebaseio.com/mails/${userEmail}/sentbox/${id}.json`, {
             method: 'DELETE'
         });
 
