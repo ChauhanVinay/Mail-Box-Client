@@ -6,6 +6,6 @@ const store = configureStore({
     mail: mailReducer,
   },
 });
-
+   
 
 export default store;

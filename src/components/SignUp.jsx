@@ -5,7 +5,7 @@ import { Container, Card, Form, Button, Alert, Navbar, Nav } from 'react-bootstr
 
 // 2. Importing Firebase authentication functions and  config
 import { createUserWithEmailAndPassword } from 'firebase/auth';
-import { auth } from './firebase'; 
+import { auth } from './Firebase'; 
 
 export default function Signup() {
   // --- STATE VARIABLES ---

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Container, Card, Form, Button, Alert } from "react-bootstrap";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "./firebase";
+import { auth } from "./Firebase";
 
 export default function Login({ onLoginSuccess }) {
     const [email, setEmail] = useState('');

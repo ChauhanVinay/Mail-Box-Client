@@ -7,7 +7,7 @@ export default function Welcome() {
     <Container className="mt-4">
       {/* The header matches the "Welcome to Expense Tracker!!!" */}
       <h2 style={{ borderBottom: '1px solid #dee2e6', paddingBottom: '10px' }}>
-        Welcome to Expense Tracker!!!
+        Welcome to Mail Box!!!
       </h2>
       <Link to="/compose">
         <button>Compose New Mail</button>
